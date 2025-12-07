@@ -1,9 +1,8 @@
 import React from "react";
-import { redirectToAuthCodeFlow } from "../../utils";
+import { redirectToAuthCodeFlow } from "../../spotify/utils";
 import { Button } from "@mui/material";
 
 export default function Login() {
-  const CLIENT_ID = "75498bd4f8ca4d408edb2798545d5840";
   return (
     <div
       style={{
@@ -15,7 +14,7 @@ export default function Login() {
     >
       <Button
         variant="contained"
-        onClick={() => redirectToAuthCodeFlow(CLIENT_ID)}
+        onClick={() => redirectToAuthCodeFlow()}
         color="success"
       >
         Log in with Spotify

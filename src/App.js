@@ -21,7 +21,7 @@ function App() {
             <BottomNavigation
               showLabels
               value={activeRoute}
-              onChange={(event, newValue) => {
+              onChange={(_, newValue) => {
                 setActiveRoute(newValue);
                 navigate(newValue);
               }}

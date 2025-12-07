@@ -82,6 +82,3 @@ export const getAllUsers = async () => {
   });
 };
 
-export const gatherSharedData = async () => {
-  
-};

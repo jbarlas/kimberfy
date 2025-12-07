@@ -92,15 +92,6 @@ function RootBoundary() {
   );
 }
 
-// In case offline
-// const currentlyPlaying = {
-//   item: {
-//     album: { images: [{ url: "" }, { url: "" }] },
-//     artists: [{ name: "test" }],
-//   },
-// };
-// const devices = { devices: { dev1: { is_active: true } } };
-// const profile = {};
 
 const router = createBrowserRouter(
   [

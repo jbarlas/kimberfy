@@ -1,35 +1,41 @@
 import pkceChallenge from "pkce-challenge";
 
+const CLIENT_ID = "75498bd4f8ca4d408edb2798545d5840";
+const baseUrl =
+  process.env.NODE_ENV === "development"
+    ? "http://localhost:3000"
+    : "https://kimberfy.web.app";
+const pkce = pkceChallenge(128);
+const verifier = pkce.code_verifier;
+const challenge = pkce.code_challenge;
 
-const baseUrl = process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://kimberfy.web.app"
-console.log(baseUrl)
-
-export async function redirectToAuthCodeFlow(clientId) {
-  const pkce = pkceChallenge(128);
-  const verifier = pkce.code_verifier;
-  const challenge = pkce.code_challenge;
-
-  localStorage.setItem("verifier", verifier);
+/**
+ * Redirects the user to Spotify authorization page which will, in turn, redirect the user to the `/redirect` endpoint
+ */
+export async function redirectToAuthCodeFlow() {
 
   const params = new URLSearchParams();
-  params.append("client_id", clientId);
+  params.append("client_id", CLIENT_ID);
   params.append("response_type", "code");
   params.append("redirect_uri", baseUrl + "/redirect");
   params.append(
     "scope",
     "user-read-private user-read-email user-read-currently-playing user-read-playback-state user-modify-playback-state"
-  ); 
+  );
   params.append("code_challenge_method", "S256");
   params.append("code_challenge", challenge);
 
   document.location = `https://accounts.spotify.com/authorize?${params.toString()}`;
 }
 
-export async function getAccessToken(clientId, code) {
-  const verifier = localStorage.getItem("verifier");
-
+/**
+ * 
+ * @param {string} code 
+ * @returns 
+ */
+export async function getAccessToken(code) {
   const params = new URLSearchParams();
-  params.append("client_id", clientId);
+  params.append("client_id", CLIENT_ID);
   params.append("grant_type", "authorization_code");
   params.append("code", code);
   params.append("redirect_uri", baseUrl + "/redirect");
@@ -47,7 +53,7 @@ export async function getAccessToken(clientId, code) {
 
 /**
  * Util function for gathering profile data from spotify api
- * @param {*} token Authorization Bearer token for spotify api
+ * @param {string} token Authorization Bearer token for spotify api
  * @returns profile object
  * see https://developer.spotify.com/documentation/web-api/reference/get-current-users-profile for more information
  */
@@ -60,6 +66,11 @@ export async function fetchProfile(token) {
   return await result.json();
 }
 
+/**
+ * 
+ * @param {string} token 
+ * @returns 
+ */
 export async function getDevices(token) {
   const result = await fetch("https://api.spotify.com/v1/me/player/devices", {
     method: "GET",
@@ -73,10 +84,13 @@ export async function pausePlayback(token, device_id) {
   const params = new URLSearchParams();
   params.append("device_id", device_id);
 
-  const result = await fetch("https://api.spotify.com/v1/me/player/pause?" + params, {
-    method: "PUT",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const result = await fetch(
+    "https://api.spotify.com/v1/me/player/pause?" + params,
+    {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${token}` },
+    }
+  );
 
   return result;
 }
@@ -85,10 +99,13 @@ export async function playPlayback(token, device_id) {
   const params = new URLSearchParams();
   params.append("device_id", device_id);
 
-  const result = await fetch("https://api.spotify.com/v1/me/player/play?" + params, {
-    method: "PUT",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const result = await fetch(
+    "https://api.spotify.com/v1/me/player/play?" + params,
+    {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${token}` },
+    }
+  );
 
   return result;
 }
@@ -97,10 +114,13 @@ export async function nextPlayback(token, device_id) {
   const params = new URLSearchParams();
   params.append("device_id", device_id);
 
-  const result = await fetch("https://api.spotify.com/v1/me/player/next?" + params, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const result = await fetch(
+    "https://api.spotify.com/v1/me/player/next?" + params,
+    {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+    }
+  );
 
   return result;
 }
@@ -109,10 +129,13 @@ export async function previousPlayback(token, device_id) {
   const params = new URLSearchParams();
   params.append("device_id", device_id);
 
-  const result = await fetch("https://api.spotify.com/v1/me/player/previous?" + params, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const result = await fetch(
+    "https://api.spotify.com/v1/me/player/previous?" + params,
+    {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+    }
+  );
 
   return result;
 }

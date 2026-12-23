@@ -10,6 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - run: npm ci && npm run build
+        env:
+          # react-scripts 2 (webpack 4) needs the legacy OpenSSL provider on Node 17+
+          NODE_OPTIONS: --openssl-legacy-provider
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'

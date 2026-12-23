@@ -1,11 +1,9 @@
-import { Box, Fab, Tab, Tabs, Typography } from "@mui/material";
+import { Box, Fab, Tab, Tabs } from "@mui/material";
 import { TabPanel, TabContext } from "@mui/lab";
 import React from "react";
-import { useLoaderData } from "react-router-dom";
-import { Message, People, Person } from "@mui/icons-material";
+import { People } from "@mui/icons-material";
 
 export default function Shared() {
-  const { currentlyPlaying } = useLoaderData();
   const [activeTab, setActiveTab] = React.useState("Sent");
   return (
     // <div

@@ -25,7 +25,7 @@ import {
   pausePlayback,
   playPlayback,
   previousPlayback,
-} from "../../utils";
+} from "../../spotify/utils";
 import {
   Pause,
   PlayArrow,

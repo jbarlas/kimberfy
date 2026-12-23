@@ -17,7 +17,7 @@ import {
   getCurrentlyPlaying,
   getDevices,
   redirectToAuthCodeFlow,
-} from "./utils";
+} from "./spotify/utils";
 import Send from "./views/send/Send";
 import { Button } from "@mui/material";
 import Shared from "./views/shared/Shared";

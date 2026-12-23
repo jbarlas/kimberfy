@@ -1,6 +1,30 @@
 {
   "rules": {
-    ".read": true,
-    ".write": true
+    ".read": false,
+    ".write": false,
+    "userData": {
+      ".read": "auth != null",
+      "$entry": {
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || data.child('uid').val() === auth.uid)",
+        ".validate": "newData.child('uid').isString()",
+        "sharing": {
+          "received": {
+            "$from": {
+              "$msg": {
+                ".write": "auth != null && !data.exists() && root.child('userData').child($from).child('uid').val() === auth.uid",
+                ".validate": "newData.hasChildren(['song', 'timeSent']) && newData.child('timeSent').isNumber()"
+              }
+            }
+          },
+          "sent": {
+            "$to": {
+              "$msg": {
+                ".validate": "newData.hasChildren(['song', 'timeSent']) && newData.child('timeSent').isNumber() && root.child('userData').child($to).exists()"
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }
